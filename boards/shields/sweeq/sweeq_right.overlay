@@ -41,3 +41,9 @@
         , <&zip_xy_scaler 7 4>
         ;
 };
+
+// Trackpad data-ready is pro_micro 14 = P1.11. Detect its edge with the GPIO
+// SENSE mechanism instead of a GPIOTE IN channel, which keeps clocks running.
+&gpio1 {
+    sense-edge-mask = <(1 << 11)>;
+};
