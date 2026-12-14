@@ -6,6 +6,13 @@ config ZMK_KEYBOARD_NAME
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
 
+# Report the right half's battery level to the host too
+config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
+    default y
+
+config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY
+    default y
+
 endif # SHIELD_SWEEQ_LEFT
 
 if SHIELD_SWEEQ_LEFT || SHIELD_SWEEQ_RIGHT
@@ -15,6 +22,16 @@ config ZMK_SPLIT
 
 config ZMK_POINTING
     default y
+
+config ZMK_BATTERY_REPORTING
+    default y
+
+# Deep sleep after 5 minutes without input; any key wakes the half up
+config ZMK_SLEEP
+    default y
+
+config ZMK_IDLE_SLEEP_TIMEOUT
+    default 300000
 # config ZMK_DISPLAY
 # 
 # if ZMK_DISPLAY
