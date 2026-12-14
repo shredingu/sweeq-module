@@ -26,12 +26,11 @@ config ZMK_POINTING
 config ZMK_BATTERY_REPORTING
     default y
 
-# Deep sleep after 5 minutes without input; any key wakes the half up
+# Deep sleep after idle; any key wakes the half up. The timeout (default
+# 15 min) can't be lowered from here: set CONFIG_ZMK_IDLE_SLEEP_TIMEOUT in the
+# user config (miryoku_zmk passes it through the workflow's kconfig input).
 config ZMK_SLEEP
     default y
-
-config ZMK_IDLE_SLEEP_TIMEOUT
-    default 300000
 # config ZMK_DISPLAY
 # 
 # if ZMK_DISPLAY
