@@ -18,17 +18,15 @@
     status = "okay";
     clock-frequency = < 400000 >;
 
-    glidepoint: glidepoint@2A {
+    glidepoint: glidepoint@2a {
         compatible = "cirque,pinnacle";
-        reg = <0x2A>;
+        reg = <0x2a>;
         status = "okay";
-        dr-gpios= <&pro_micro 14 (GPIO_ACTIVE_HIGH)>;
-        //y-invert;
+        data-ready-gpios = <&pro_micro 14 (GPIO_ACTIVE_HIGH)>;
 
         sensitivity = "1x";
-        sleep;
-        //no-taps;
-
+        sleep-mode-enable;
+        primary-tap-enable;
     };
 
 };

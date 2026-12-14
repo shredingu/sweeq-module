@@ -9,13 +9,13 @@
 # shield: [ "sweeq_left", "sweeq_right" ]
 include:
   #   - board: bdn9_rev2
-  #   - board: nice_nano_v2
+  #   - board: nice_nano//zmk
   #     shield: reviung41
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: sweeq_left
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: sweeq_right
-  - board: nice_nano_v2
+  - board: nice_nano//zmk
     shield: settings_reset
 #     snippet: studio-rpc-usb-uart
 #     cmake-args: -DCONFIG_ZMK_STUDIO=y
