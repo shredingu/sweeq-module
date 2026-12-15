@@ -22,7 +22,9 @@
         compatible = "cirque,pinnacle";
         reg = <0x2a>;
         status = "okay";
-        data-ready-gpios = <&pro_micro 14 (GPIO_ACTIVE_HIGH)>;
+        // Pull-down: when deep sleep cuts VCC the trackpad is unpowered and this
+        // line would float.
+        data-ready-gpios = <&pro_micro 14 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>;
 
         sensitivity = "1x";
         sleep-mode-enable;
@@ -40,10 +42,4 @@
         = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>
         , <&zip_xy_scaler 7 4>
         ;
-};
-
-// Trackpad data-ready is pro_micro 14 = P1.11. Detect its edge with the GPIO
-// SENSE mechanism instead of a GPIOTE IN channel, which keeps clocks running.
-&gpio1 {
-    sense-edge-mask = <(1 << 11)>;
 };
